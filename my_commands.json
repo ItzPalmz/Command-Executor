@@ -1,0 +1,40 @@
+{
+  "description": "Example batch commands - Open Notepad and write text",
+  "commands": [
+    {
+      "action": "launch",
+      "params": {
+        "name": "notepad"
+      },
+      "stop_on_error": true
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 2
+      }
+    },
+    {
+      "action": "type",
+      "params": {
+        "loc": [500, 400],
+        "text": "Hello",
+        "clear": false
+      }
+    },
+    {
+      "action": "key",
+      "params": {
+        "key": "enter"
+      }
+    },
+    {
+      "action": "type",
+      "params": {
+        "loc": [500, 400],
+        "text": "This was executed without AI.",
+        "clear": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "description": "Example batch commands - Open Notepad and write text",
+  "commands": [
+    {
+      "action": "launch",
+      "params": {
+        "name": "notepad"
+      },
+      "stop_on_error": true
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 2
+      }
+    },
+    {
+      "action": "type",
+      "params": {
+        "loc": [500, 400],
+        "text": "Hello from Direct Computer Control!",
+        "clear": false
+      }
+    },
+    {
+      "action": "key",
+      "params": {
+        "key": "enter"
+      }
+    },
+    {
+      "action": "type",
+      "params": {
+        "loc": [500, 400],
+        "text": "This was executed without AI conversation layer.",
+        "clear": false
+      }
+    }
+  ]
+}
+
+{
+  "description": "Example: Web browsing automation",
+  "commands": [
+    {
+      "action": "launch",
+      "params": {
+        "name": "chrome"
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 3
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "loc": [500, 50]
+      }
+    },
+    {
+      "action": "type",
+      "params": {
+        "loc": [500, 50],
+        "text": "https://example.com",
+        "clear": true
+      }
+    },
+    {
+      "action": "key",
+      "params": {
+        "key": "enter"
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 3
+      }
+    },
+    {
+      "action": "scroll",
+      "params": {
+        "direction": "down",
+        "wheel_times": 5
+      }
+    }
+  ]
+}
+
+{
+  "description": "Example: File operations with PowerShell",
+  "commands": [
+    {
+      "action": "powershell",
+      "params": {
+        "command": "Get-ChildItem C:\\Users -Directory | Select-Object Name"
+      }
+    },
+    {
+      "action": "powershell",
+      "params": {
+        "command": "New-Item -Path C:\\temp\\test.txt -ItemType File -Force"
+      }
+    },
+    {
+      "action": "powershell",
+      "params": {
+        "command": "Set-Content -Path C:\\temp\\test.txt -Value 'Automated content'"
+      }
+    }
+  ]
+}
+
+{
+  "description": "Example: Copy-paste automation",
+  "commands": [
+    {
+      "action": "clipboard",
+      "params": {
+        "mode": "copy",
+        "text": "This text is now in clipboard"
+      }
+    },
+    {
+      "action": "launch",
+      "params": {
+        "name": "notepad"
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 2
+      }
+    },
+    {
+      "action": "shortcut",
+      "params": {
+        "keys": ["ctrl", "v"]
+      }
+    }
+  ]
+}
+
+{
+  "description": "Example: Calculator automation",
+  "commands": [
+    {
+      "action": "launch",
+      "params": {
+        "name": "calculator"
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 2
+      }
+    },
+    {
+      "action": "click",
+      "params": {
+        "loc": [100, 200]
+      }
+    },
+    {
+      "action": "key",
+      "params": {
+        "key": "5"
+      }
+    },
+    {
+      "action": "key",
+      "params": {
+        "key": "+"
+      }
+    },
+    {
+      "action": "key",
+      "params": {
+        "key": "3"
+      }
+    },
+    {
+      "action": "key",
+      "params": {
+        "key": "enter"
+      }
+    }
+  ]
+}
+
+{
+  "description": "Example: Window switching and multi-app workflow",
+  "commands": [
+    {
+      "action": "launch",
+      "params": {
+        "name": "notepad"
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 1
+      }
+    },
+    {
+      "action": "launch",
+      "params": {
+        "name": "calculator"
+      }
+    },
+    {
+      "action": "wait",
+      "params": {
+        "duration": 1
+      }
+    },
+    {
+      "action": "switch",
+      "params": {
+        "name": "notepad"
+      }
+    },
+    {
+      "action": "type",
+      "params": {
+        "loc": [400, 300],
+        "text": "Switched back to notepad"
+      }
+    },
+    {
+      "action": "shortcut",
+      "params": {
+        "keys": ["alt", "tab"]
+      }
+    }
+  ]
+}
+
+{
+  "description": "Example: Get desktop state and scrape web",
+  "commands": [
+    {
+      "action": "state",
+      "params": {
+        "use_vision": false
+      }
+    },
+    {
+      "action": "scrape",
+      "params": {
+        "url": "https://example.com"
+      }
+    }
+  ]
+}
+
+{
+  "description": "Example: Single command format",
+  "action": "click",
+  "params": {
+    "loc": [640, 360],
+    "button": "left",
+    "clicks": 2
+  }
+}
